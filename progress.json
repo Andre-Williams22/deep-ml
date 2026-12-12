@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T20:32:30.948Z",
+  "generated_at": "2026-12-12T17:32:49.502Z",
   "items": {
     "problem:260": {
       "kind": "problem",
@@ -10,9 +10,9 @@
       "url": "https://www.deep-ml.com/problems/260",
       "path": "problems/0260-calculate-expected-calibration-error-ece",
       "first_solved_at": "2026-12-05T00:13:26.144Z",
-      "last_pushed_at": "2026-12-05T00:13:26.144Z",
+      "last_pushed_at": "2026-12-12T17:32:48.233Z",
       "language": "python",
-      "lines": 47
+      "lines": 42
     },
     "problem:23": {
       "kind": "problem",

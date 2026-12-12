@@ -1,5 +1,6 @@
 import numpy as np
 
+# O(n) time | O(n) space
 def expected_calibration_error(y_true, y_prob, n_bins=10):
     """
     Calculate the Expected Calibration Error (ECE).
@@ -12,35 +13,30 @@ def expected_calibration_error(y_true, y_prob, n_bins=10):
     Returns:
         float: ECE value rounded to 3 decimal places
     """
-    
-    y_true = np.asarray(y_true)
-    y_prob = np.asarray(y_prob)
+    # Your code here
+    y_true = np.asarray(y_true, dtype=float)
+    y_prob = np.asarray(y_prob, dtype=float)
     n = len(y_true)
-    # expected callibration error 
-    ece = 0.0  # weighted sum 
-
-    for i in range(n_bins):
-        # 1. Build the mask 
-        low, hi = i / n_bins, (i+1) / n_bins
-        # first bin includes both endpoints 
-        if i == 0:
-            # gets upper boundary 
-            mask = (y_prob >= low) & (y_prob <= hi)
-        else: 
-            # subsequent bins exclude lower boundary
-            mask = (y_prob > low) & (y_prob <= hi)
-        # 2. Skip if it's empty 
-        if not mask.any():
+    # assign each sample to a bin 
+    bin_idx = np.ceil(y_prob * n_bins).astype(int) - 1
+    # clamp probabilities of 0.0 to 1.0 
+    bin_idx = np.clip(bin_idx, 0, n_bins-1)
+    # accumulate weighted average
+    ece = 0.0 
+    for b in range(n_bins):
+        # find samples in this bin 
+        mask = bin_idx == b # vectorized comparison
+        if not np.any(mask):
             continue 
-
-        # 3. Compute weighted average   
-        confidence = y_prob[mask].mean() # avg predicted probablities
-        acc = y_true[mask].mean() # fraction of positives
-        # weight gap here 
-        ece += (mask.sum() / n) * abs(confidence - acc)
+        
+        # avg predicted prob 
+        conf = y_prob[mask].mean()
+        # fraction of positive labels 
+        acc = y_true[mask].mean()
+        # prop of samples in the bin (weight)
+        weights = mask.sum() / n
+        ece += weights * abs(conf - acc)
 
     return round(ece, 3)
-        
 
-
-
+    
